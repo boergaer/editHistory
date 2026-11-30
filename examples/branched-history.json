@@ -1,0 +1,46 @@
+{
+  "root": {
+    "id": "start",
+    "time": 0,
+    "nodes": [
+      {"id": "A", "attributes": {"label": "A", "score": 2, "status": "draft"}},
+      {"id": "B", "attributes": {"label": "B", "score": 5}}
+    ],
+    "edges": [{"id": "AB", "ends": ["A", "B"], "attributes": {"weight": 1}}]
+  },
+  "transitions": [
+    {
+      "id": "expanded",
+      "parent": "start",
+      "time": 10,
+      "operations": [
+        {"type": "insert", "target": {"kind": "node", "id": "C"}, "samples": [[1, true]]},
+        {"type": "insert", "target": {"kind": "edge", "id": "AC"}, "ends": ["A", "C"], "samples": [[2, true]]},
+        {"type": "update", "target": {"kind": "node", "id": "A", "attribute": "score"}, "samples": [[3, 3], [6, 5]]},
+        {"type": "insert", "target": {"kind": "node", "id": "A", "attribute": "rating"}, "samples": [[4, 6]]},
+        {"type": "update", "target": {"kind": "edge", "id": "AB", "attribute": "weight"}, "samples": [[5, 2]]}
+      ]
+    },
+    {
+      "id": "alternative",
+      "parent": "start",
+      "time": 9,
+      "operations": [
+        {"type": "delete", "target": {"kind": "node", "id": "A", "attribute": "status"}, "samples": [[2, null]]},
+        {"type": "update", "target": {"kind": "edge", "id": "AB", "attribute": "weight"}, "samples": [[4, 7]]}
+      ]
+    },
+    {
+      "id": "reduced",
+      "parent": "expanded",
+      "time": 20,
+      "operations": [
+        {"type": "delete", "target": {"kind": "edge", "id": "AC"}, "samples": [[12, null]]},
+        {"type": "delete", "target": {"kind": "node", "id": "C"}, "samples": [[13, null]]},
+        {"type": "update", "target": {"kind": "node", "id": "A", "attribute": "rating"}, "samples": [[14, 8], [18, 9]]},
+        {"type": "update", "target": {"kind": "node", "id": "A", "attribute": "score"}, "samples": [[15, 7]]},
+        {"type": "update", "target": {"kind": "edge", "id": "AB", "attribute": "weight"}, "samples": [[17, 1]]}
+      ]
+    }
+  ]
+}

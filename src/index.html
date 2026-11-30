@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mavenance · Fußballgraph</title>
+    <link href="mavenance.css" rel="stylesheet">
+    <script src="vendor/d3-7.4.4/d3.min.js"></script>
+</head>
+<body>
+<main>
+    <nav class="views" aria-label="Datensatz">
+        <a href="index.html?ansicht=historie">Beispielhistorie</a>
+    </nav>
+    <h1>Fußballgraph</h1>
+    <div id="mavenance"><p role="status">Graph wird geladen …</p></div>
+</main>
+<script type="module">
+    import {Mavenance} from "./mavenance.js";
+
+    const showHistory = new URLSearchParams(location.search).get("ansicht") === "historie";
+    if (showHistory) {
+        document.querySelector("main").classList.add("history-page");
+        document.querySelector("h1").textContent = "Verzweigte Beispielhistorie";
+        document.querySelector(".views a").setAttribute("aria-current", "page");
+        document.title = "Mavenance · Beispielhistorie";
+    }
+    window.mavenance = new Mavenance(showHistory ? "History" : "Soccer");
+</script>
+</body>
+</html>

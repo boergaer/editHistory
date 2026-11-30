@@ -1,0 +1,876 @@
+body {
+    margin: 0;
+    font: 1rem system-ui, sans-serif;
+    color: #18261e;
+    background: #f4f7f4;
+}
+
+main {
+    box-sizing: border-box;
+    width: min(100%, 46rem);
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+h1 {
+    margin: 0 0 0.5rem;
+}
+
+figure {
+    margin: 0;
+}
+
+figcaption {
+    margin-bottom: 1rem;
+}
+
+.football-structure {
+    display: block;
+    width: min(100%, 38rem);
+    overflow: visible;
+}
+
+.views {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.2rem;
+    margin-bottom: 1.3rem;
+    font-size: 0.9rem;
+}
+
+.views a {
+    color: #236249;
+    text-underline-offset: 0.22em;
+}
+
+.views a[aria-current="page"] {
+    color: inherit;
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.history-page {
+    width: 100%;
+    margin: 1rem auto;
+}
+
+.history-viewport {
+    position: relative;
+    overflow: hidden;
+    height: clamp(360px, calc(100dvh - 10rem), 900px);
+    margin: 0.65rem 0;
+    border: 1px solid #d6dfd7;
+    border-radius: 0.75rem;
+    background: #ebf0eb;
+    cursor: grab;
+    user-select: none;
+}
+
+.history-viewport.is-panning,
+.history-viewport.is-panning * {
+    cursor: grabbing;
+}
+
+.history-comparison {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.9rem;
+}
+
+.history-file {
+    font-size: 0.9rem;
+}
+
+.history-file input {
+    margin-inline-start: 0.6rem;
+    max-width: 100%;
+}
+
+.history-file p {
+    margin: 0.35rem 0;
+}
+
+.history-comparison button,
+.histogram-filters button {
+    font: inherit;
+    padding: 0.3rem 0.65rem;
+    border: 1px solid #788d7f;
+    border-radius: 0.35rem;
+    background: white;
+    color: #18261e;
+}
+
+.history-comparison button:enabled,
+.histogram-filters button:enabled {
+    cursor: pointer;
+}
+
+.history-comparison button:disabled {
+    color: #65766a;
+    background: #ebf0eb;
+}
+
+.history-comparison button[aria-pressed="true"] {
+    background: #e0efe6;
+    border-color: #285a43;
+    box-shadow: inset 0 0 0 1px #285a43;
+}
+
+.neighbor-status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.neighbor-preview {
+    pointer-events: none;
+}
+
+.neighbor-preview line,
+.neighbor-preview circle {
+    fill: none;
+    stroke: #aab6c0;
+    stroke-width: 1px;
+    vector-effect: non-scaling-stroke;
+}
+
+.neighbor-preview line {
+    filter: drop-shadow(0 0 0.6px #23333f);
+}
+
+.neighbor-preview line[data-edge-operation] {
+    stroke-width: 1.5px;
+}
+
+.neighbor-preview.has-neighbor-focus line[data-edge-operation]:not([data-neighbor-id]) {
+    opacity: 0.35;
+}
+
+[data-edge-action] {
+    cursor: pointer;
+}
+
+[data-bar="edges-structure"] [data-edge-action] .bar-label {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+[data-edge-action]:is(:hover, :focus-visible, [aria-pressed="true"], [aria-expanded="true"]) > .detail-hit {
+    stroke: #236249;
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+}
+
+.history-comparison [role="status"] {
+    font-size: 0.9rem;
+}
+
+.histogram-visibility {
+    margin-top: 0.6rem;
+}
+
+.histogram-visibility summary {
+    cursor: pointer;
+    width: fit-content;
+}
+
+.histogram-visibility fieldset {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1rem;
+    margin: 0.4rem 0 0;
+    padding: 0;
+    border: 0;
+}
+
+.histogram-visibility label {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    overflow-wrap: anywhere;
+}
+
+.histogram-sector[aria-hidden="true"] {
+    visibility: hidden;
+}
+
+.histogram-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.45rem 0.8rem;
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
+}
+
+.histogram-filter-list,
+.histogram-filters form {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.4rem 0.65rem;
+}
+
+.histogram-filter-list {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.histogram-filter-list:empty {
+    display: none;
+}
+
+.histogram-filters summary {
+    color: #236249;
+    cursor: pointer;
+}
+
+.histogram-filters form {
+    padding-top: 0.45rem;
+}
+
+.histogram-filters input,
+.histogram-filters select {
+    font: inherit;
+    max-width: min(15rem, 65vw);
+}
+
+.histogram-filters .filter-toggle[aria-pressed="true"] {
+    color: var(--filter-color);
+    background: color-mix(in srgb, var(--filter-color) 11%, white);
+    border-color: var(--filter-color);
+}
+
+.histogram-filters .filter-color {
+    display: inline-block;
+    width: 0.65em;
+    height: 0.65em;
+    margin-inline-end: 0.45em;
+    border-radius: 50%;
+    background: var(--filter-color);
+}
+
+.history-tree .state-filter-summary text {
+    font-weight: 650;
+}
+
+.history-export,
+.history-navigation {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.history-export {
+    margin-inline-start: auto;
+}
+
+.history-navigation button {
+    min-inline-size: 2.3rem;
+}
+
+.history-tree {
+    display: block;
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+    font-family: Arial, sans-serif;
+}
+
+.history-card {
+    fill: white;
+    stroke: #c4d0c7;
+}
+
+.history-link,
+.transition-axis {
+    stroke: #000;
+    fill: none;
+}
+
+.history-link[data-aggregated="true"],
+.transition-bars[data-aggregated="true"] .transition-axis {
+    stroke-dasharray: 5 4;
+}
+
+.history-state.is-compared > .history-card {
+    stroke: #6666dd;
+    stroke-width: 2.5;
+}
+
+.state-select {
+    cursor: pointer;
+}
+
+.state-select-hit {
+    fill: transparent;
+}
+
+.state-select:focus-visible {
+    outline: none;
+}
+
+.state-select:hover .state-select-hit,
+.state-select:focus-visible .state-select-hit {
+    stroke: #6666dd;
+}
+
+.history-arrow {
+    fill: #000;
+}
+
+.history-tree text {
+    fill: #18261e;
+    font-size: 12px;
+}
+
+.history-tree .state-name {
+    font-size: 17px;
+    font-weight: 670;
+}
+
+.history-tree .state-detail,
+.history-tree .edge-preview-status {
+    fill: #46554b;
+    font-size: 12px;
+}
+
+.edit-scale text {
+    text-anchor: middle;
+}
+
+.edit-scale line {
+    stroke: #536357;
+}
+
+.edit-track {
+    stroke: #d4ddd6;
+    stroke-width: 0.75;
+}
+
+.edit-legend {
+    margin-bottom: 0;
+}
+
+.histogram-baseline {
+    fill: #d9e1db;
+}
+
+.histogram-bar {
+    fill: #bbb;
+    stroke: #65766a;
+    stroke-width: 0.65;
+}
+
+.histogram-label {
+    font-weight: 650;
+}
+
+.histogram-leader {
+    fill: none;
+    stroke: #788d7f;
+    stroke-width: 0.8;
+    pointer-events: none;
+}
+
+.history-tree .histogram-domain {
+    fill: #46554b;
+    font-size: 10px;
+}
+
+.history-tree .histogram-bin-key {
+    font-size: 10px;
+    font-weight: 650;
+}
+
+.histogram-attribute-filter,
+.histogram-label-control,
+.histogram-save-filter {
+    cursor: pointer;
+}
+
+.histogram-label-control .histogram-label {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.histogram-filter-icon,
+.histogram-disclosure-icon {
+    fill: #46554b;
+}
+
+.histogram-attribute-filter[aria-pressed="true"] .histogram-filter-icon {
+    fill: #5353bd;
+}
+
+.histogram-filter-target {
+    fill: transparent;
+}
+
+.histogram-attribute-filter:focus-visible,
+.histogram-label-control:focus-visible {
+    outline: none;
+}
+
+.histogram-attribute-filter:focus-visible .histogram-filter-target,
+.histogram-attribute-filter:hover .histogram-filter-target,
+.histogram-label-control:focus-visible .histogram-filter-target,
+.histogram-label-control:hover .histogram-filter-target,
+.histogram-save-filter:focus-visible .histogram-filter-target,
+.histogram-save-filter:hover .histogram-filter-target {
+    stroke: #5353bd;
+}
+
+.histogram-save-filter:focus-visible {
+    outline: none;
+}
+
+.histogram-save-icon {
+    fill: none;
+    stroke: #236249;
+}
+
+.histogram-sector:has(.histogram-attribute-filter:hover, .histogram-attribute-filter:focus-visible) .histogram-baseline {
+    fill: #5353bd;
+}
+
+.vertex-control {
+    cursor: pointer;
+}
+
+.history-state circle.vertex.is-selected {
+    stroke: #18261e;
+    stroke-width: 0.5;
+}
+
+.history-state circle.vertex.is-selected:not(.is-filter-match) {
+    fill: #6666dd;
+}
+
+.history-state circle.vertex.is-selected.is-filter-match {
+    stroke: #6666dd;
+}
+
+.history-state circle.core:focus-visible,
+.history-state circle.vertex.is-selected.is-highlighted {
+    stroke: #ff77cc;
+    stroke-width: 0.9;
+}
+
+.history-state circle.vertex:focus-visible {
+    stroke-width: 1.5px;
+}
+
+.history-state circle.vertex-control:focus {
+    outline: none;
+}
+
+.history-state circle.vertex.is-overlap-focused {
+    stroke: #08a4bc;
+    stroke-width: 1.5px;
+}
+
+.histogram-bin.is-highlighted .histogram-bar {
+    stroke: #ff77cc;
+    stroke-width: 2.4;
+}
+
+.histogram-bin[aria-pressed="true"]:not(.is-highlighted) .histogram-bar {
+    stroke: #5353bd;
+    stroke-width: 2.4;
+}
+
+.histogram-selection {
+    fill: #6666dd;
+    pointer-events: none;
+}
+
+.histogram-filter-matches {
+    pointer-events: none;
+}
+
+.histogram-overlap-trigger {
+    fill: transparent;
+    cursor: pointer;
+}
+
+.histogram-overlap-trigger:focus,
+.histogram-overlap-trigger:hover,
+.histogram-overlap-trigger[aria-expanded="true"] {
+    outline: none;
+    stroke: #172535;
+    stroke-width: 1.5px;
+    vector-effect: non-scaling-stroke;
+}
+
+.histogram-overlap-detail:not([hidden]) {
+    position: absolute;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    padding: 0.65rem 0.75rem;
+    color: #18261e;
+    background: white;
+    border: 1px solid #788d7f;
+    border-radius: 0.75rem;
+    box-shadow: 0 0.3rem 1rem rgb(24 38 30 / 18%);
+    font-size: 0.82rem;
+    cursor: auto;
+    user-select: text;
+}
+
+.histogram-overlap-detail header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem;
+}
+
+.histogram-overlap-detail h2 {
+    margin: 0;
+    font-size: 0.95rem;
+}
+
+.histogram-overlap-detail button {
+    padding: 0.2rem 0.4rem;
+    border: 1px solid #788d7f;
+    border-radius: 0.25rem;
+    background: #f4f7f4;
+    font: inherit;
+    cursor: pointer;
+}
+
+.histogram-overlap-detail p {
+    margin: 0.45rem 0 0.7rem;
+}
+
+.histogram-overlap-bars {
+    display: grid;
+    gap: 0.65rem;
+    margin: 0;
+    padding: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    list-style: none;
+}
+
+.histogram-overlap-detail .overlap-row {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    padding: 0.12rem 0.22rem;
+    text-align: start;
+    background: transparent;
+    border-color: transparent;
+    color: inherit;
+}
+
+.histogram-overlap-detail .overlap-row:hover,
+.histogram-overlap-detail .overlap-row:focus-visible {
+    border-color: #086377;
+}
+
+.histogram-overlap-detail .overlap-row[aria-pressed="true"] {
+    border-color: #086377;
+    background: #e5f5f8;
+}
+
+.overlap-row[aria-pressed="true"] .overlap-bar-track span {
+    background: #08798e;
+}
+
+.overlap-rule-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.15rem 0.55rem;
+    overflow-wrap: anywhere;
+}
+
+.overlap-rule-dot {
+    display: inline-block;
+    width: 0.6em;
+    height: 0.6em;
+    margin-inline-end: 0.3em;
+    border-radius: 50%;
+    background: var(--filter-color);
+}
+
+.overlap-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-variant-numeric: tabular-nums;
+    font-weight: 650;
+}
+
+.overlap-bar-track {
+    flex: 1;
+    height: 0.5rem;
+    background: #edf0f3;
+}
+
+.overlap-bar-track span {
+    display: block;
+    height: 100%;
+    background: var(--overlap-color);
+}
+
+.overlap-bar-count {
+    min-width: 3ch;
+    text-align: end;
+}
+
+.edit-vertex-outline,
+.histogram-edit-overlay {
+    pointer-events: none;
+}
+
+[data-bar] [tabindex="0"]:focus-visible {
+    outline: 1px solid #236249;
+}
+
+.histogram-bin:focus-visible .histogram-bar {
+    outline: none;
+    stroke: #ff77cc;
+    stroke-width: 2.4;
+}
+
+.detail-trigger {
+    cursor: pointer;
+}
+
+.detail-hit {
+    fill: transparent;
+}
+
+.detail-trigger text {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    fill: #236249;
+}
+
+.detail-trigger:focus-visible .detail-hit,
+.detail-trigger:hover .detail-hit,
+.detail-trigger[aria-expanded="true"] .detail-hit {
+    stroke: #236249;
+    stroke-width: 1;
+}
+
+.attribute-detail {
+    position: absolute;
+    z-index: 2;
+    box-sizing: border-box;
+    overflow: hidden;
+    overscroll-behavior: contain;
+    touch-action: pan-x pan-y;
+    user-select: text;
+    cursor: auto;
+    padding: 0.65rem 0.75rem;
+    border: 1px solid #788d7f;
+    border-radius: 0.75rem;
+    background: white;
+    box-shadow: 0 0.3rem 1rem rgb(24 38 30 / 18%);
+}
+
+.attribute-detail {
+    display: flex;
+    flex-direction: column;
+}
+
+.attribute-detail-plots {
+    overflow: auto;
+    overscroll-behavior: contain;
+}
+
+.attribute-connector {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    stroke: #236249;
+    stroke-width: 1.5;
+}
+
+.attribute-detail header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.45rem;
+    margin-bottom: 0.45rem;
+}
+
+.attribute-detail h2 {
+    margin: 0;
+    font-size: 0.9rem;
+    overflow-wrap: anywhere;
+}
+
+.attribute-detail h2 small {
+    display: block;
+    font-size: 0.77rem;
+    font-weight: 550;
+}
+
+.attribute-detail button,
+.attribute-detail select {
+    font: 0.85rem system-ui, sans-serif;
+    color: inherit;
+    padding: 0.2rem 0.4rem;
+    border: 1px solid #788d7f;
+    border-radius: 0.25rem;
+    background: #f4f7f4;
+}
+
+.attribute-controls,
+.attribute-series-labels {
+    font-size: 0.9rem;
+}
+
+.attribute-controls select {
+    max-width: 100%;
+}
+
+.attribute-chart {
+    max-width: 46rem;
+    margin-top: 0.55rem;
+}
+
+.attribute-chart figcaption {
+    font-weight: 650;
+    font-size: 0.85rem;
+    margin-bottom: 0.3rem;
+}
+
+.attribute-chart-viewport {
+    overflow-x: auto;
+}
+
+.attribute-chart svg {
+    display: block;
+    width: 100%;
+    max-height: var(--plot-height);
+}
+
+.attribute-chart svg text {
+    font-size: 15px;
+}
+
+.attribute-chart summary {
+    cursor: pointer;
+    font-size: 0.85rem;
+}
+
+.attribute-detail.is-compact .attribute-chart figcaption {
+    display: none;
+}
+
+.attribute-detail.is-compact {
+    padding-block: 0.45rem;
+}
+
+.attribute-detail.is-compact .attribute-chart {
+    margin-top: 0.25rem;
+}
+
+.attribute-grid .tick line {
+    stroke: #d4ddd6;
+}
+
+.attribute-series .trace {
+    fill: none;
+    stroke-width: 2.6px;
+    stroke-linecap: round;
+    filter: drop-shadow(0 0 0.6px #314634);
+}
+
+.attribute-series circle {
+    stroke-width: 1.25px;
+}
+
+.attribute-series-labels {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 1rem;
+    padding: 0;
+    margin: 0.3rem 0 0;
+    list-style: none;
+}
+
+.football-structure circle,
+.history-state circle {
+    stroke: #18382a;
+    stroke-width: 0.75;
+}
+
+.history-state circle {
+    vector-effect: non-scaling-stroke;
+    stroke-width: 0.5;
+}
+
+.history-state circle.vertex {
+    stroke: #142923;
+    stroke-width: 0.9px;
+}
+
+.history-state circle.k-core-hit {
+    fill: transparent;
+    stroke: none;
+}
+
+.k-core-thumbnail:not(:hover, :has(.vertex:focus-visible)) > circle.vertex:not([data-core="0"], .is-selected, .is-filter-match, .is-overlap-focused, .is-edit-marked, .is-neighbor-endpoint) {
+    opacity: 0;
+}
+
+.history-state circle.vertex-frame-backing {
+    fill: none;
+    stroke: #f6f3e6;
+    stroke-width: 2.2px;
+    pointer-events: none;
+    visibility: hidden;
+}
+
+.k-core-thumbnail:is(:hover, :has(.vertex:focus-visible)) > .vertex-frame-backing:has(+ .vertex:not(.is-selected, .is-filter-match, .is-overlap-focused)) {
+    visibility: visible;
+}
+
+.vertex {
+    stroke: #526358;
+}
+
+.football-structure .vertex[data-core]:not([data-core="0"]) {
+    stroke: #f4f7f4;
+}
+
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 0.9rem;
+    padding: 0;
+    list-style: none;
+}
+
+.legend li {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.legend-label {
+    font-weight: 650;
+}
+
+.swatch {
+    width: 0.8rem;
+    height: 0.8rem;
+    border: 1px solid #526358;
+    border-radius: 50%;
+}
